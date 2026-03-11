@@ -1,0 +1,37 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
+  
+  --color-hologram-blue: #00f2ff;
+  --color-hologram-pink: #ff00e5;
+  --color-hologram-purple: #7000ff;
+}
+
+@layer base {
+  body {
+    @apply bg-black text-white antialiased;
+  }
+}
+
+@utility hologram-gradient {
+  background: linear-gradient(45deg, var(--color-hologram-blue), var(--color-hologram-purple), var(--color-hologram-pink));
+}
+
+@utility hologram-text {
+  @apply bg-clip-text text-transparent hologram-gradient;
+}
+
+@utility glass-card {
+  @apply bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl;
+}
+
+@utility no-scrollbar {
+  &::-webkit-scrollbar {
+    display: none;
+  }
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}
